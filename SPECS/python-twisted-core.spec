@@ -3,7 +3,7 @@
 
 Name:           %{python}-twisted-core
 Version:        12.2.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Asynchronous networking framework written in Python
 License:        MIT
 URL:            http://twistedmatrix.com/trac/wiki/TwistedCore
@@ -88,6 +88,8 @@ install -m 755 %{SOURCE1} $RPM_BUILD_ROOT%{_libexecdir}
 
 # Create an empty dropin.cache to be %%ghost-ed
 touch $RPM_BUILD_ROOT%{python_sitearch}/twisted/plugins/dropin.cache
+# Fix bug #1702488 by setting the same permissions as a file generated in %%post has
+chmod 755 $RPM_BUILD_ROOT%{python_sitearch}/twisted/plugins/dropin.cache
 
 # C files don't need to be packaged
 rm -f $RPM_BUILD_ROOT%{python_sitearch}/twisted/protocols/_c_urlarg.c
@@ -162,6 +164,10 @@ fi
 %doc doc/*
 
 %changelog
+* Mon Jun 03 2019 Lumír Balhar <lbalhar@redhat.com> - 12.2.0-5
+- Fix dropin.cache file permissions
+- Resolves: rhbz#1702488
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 12.2.0-4
 - Mass rebuild 2014-01-24
 
